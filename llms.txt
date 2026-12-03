@@ -32,8 +32,14 @@ Stool Scale. Darmi does not track mood.
   daily or weekly trends, related food statistics, and jump from daily snapshots to
   that day's records. Free includes 7 days; Pro adds 14, 30 and 90 days.
 - **Calendar view.** A month view of logged health records.
-- **Doctor-ready PDF.** Export recent meal, symptom and stool records for review and
-  discussion. PDFs do not include stress records, photos or trend charts.
+- **AI Analysis.** In Darmi for iPhone, open Insights → AI Analysis and choose a
+  date range. Copy those diary entries to the clipboard and paste them into an AI
+  app of your choice, or share them directly. Stress entries include date, time,
+  and stress level. The AI service handles shared entries according to its
+  privacy policy and your settings.
+- **Doctor-ready PDF.** Export recent meal, symptom, stool, and stress records to
+  review with a doctor. Stress records have their own rows, with levels shown in
+  the user's language. PDFs do not include photos or trend charts.
 
 ## Privacy model
 
