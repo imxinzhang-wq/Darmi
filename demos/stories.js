@@ -21,7 +21,7 @@
         "Oatmeal",
         "Banana"
       ],
-      "finding": "On all 9 days with bloating, you ate onion before symptoms began.",
+      "finding": "On all 13 days with bloating, you ate onion before symptoms began.",
       "ai": "AI analysis",
       "rank": "Top Symptoms",
       "all": "See All",
@@ -37,10 +37,10 @@
       "range": "Based on last 30 days",
       "potato": "Potato",
       "stats": "{{total}} meals · {{safe}} no symptoms ({{percentage}}%)",
-      "summary": "5 bloating days",
-      "delta": "1 more day than the previous 14 days",
+      "summary": "9 bloating days",
+      "delta": "5 more days than the previous 14 days",
       "average": "Average severity",
-      "point": "1 time · Severe",
+      "point": "2 times · Severe",
       "before": "Foods often seen before bloating",
       "frequency": "{{total}} meals · {{before}} followed by bloating ({{percentage}}%)",
       "description": "Curious about patterns in your diary? Choose a time range, then share your entries with an AI app or copy and paste them into an AI chat.",
@@ -69,7 +69,7 @@
         "Haferflocken",
         "Banane"
       ],
-      "finding": "An allen 9 Tagen mit Blähbauch hast du vorher Zwiebeln gegessen.",
+      "finding": "An allen 13 Tagen mit Blähbauch hast du vorher Zwiebeln gegessen.",
       "ai": "KI-Analyse",
       "rank": "Hauptsymptome",
       "all": "Alle anzeigen",
@@ -85,10 +85,10 @@
       "range": "Basierend auf letzten 30 Tagen",
       "potato": "Kartoffel",
       "stats": "{{total}} Mahlzeiten · {{safe}} ohne Symptome ({{percentage}}%)",
-      "summary": "5 Tage mit Blähbauch",
-      "delta": "1 Tag mehr als in den 14 Tagen davor",
+      "summary": "9 Tage mit Blähbauch",
+      "delta": "5 Tage mehr als in den 14 Tagen davor",
       "average": "Durchschnittliche Stärke",
-      "point": "1 Mal · Schwer",
+      "point": "2 Mal · Schwer",
       "before": "Häufige Lebensmittel vor dem Blähbauch",
       "frequency": "{{total}} Mahlzeiten · {{before}} mit Blähbauch danach ({{percentage}}%)",
       "description": "Welche Muster zeigen sich in deinem Tagebuch? Wähle einen Zeitraum und teile die Einträge mit einer KI-App oder kopiere sie in einen KI-Chat.",
@@ -117,7 +117,7 @@
         "Avena",
         "Plátano"
       ],
-      "finding": "Los 9 días que sentiste hinchazón habías comido cebolla antes.",
+      "finding": "Los 13 días que sentiste hinchazón habías comido cebolla antes.",
       "ai": "Análisis con IA",
       "rank": "Síntomas principales",
       "all": "Ver todos",
@@ -133,10 +133,10 @@
       "range": "Basado en los últimos 30 días",
       "potato": "Patata",
       "stats": "{{total}} comidas · {{safe}} sin síntomas ({{percentage}}%)",
-      "summary": "5 días con hinchazón",
-      "delta": "1 día más que en los 14 días anteriores",
+      "summary": "9 días con hinchazón",
+      "delta": "5 días más que en los 14 días anteriores",
       "average": "Gravedad media",
-      "point": "1 vez · Severo",
+      "point": "2 veces · Severo",
       "before": "Alimentos frecuentes antes de hinchazón",
       "frequency": "{{total}} comidas · {{before}} seguidas de hinchazón ({{percentage}}%)",
       "description": "¿Qué patrones hay en tu diario? Elige un período y comparte tus registros con una app de IA o cópialos y pégalos en un chat de IA.",
@@ -165,7 +165,7 @@
         "オートミール",
         "バナナ"
       ],
-      "finding": "お腹が張った9日間は、毎回その前に玉ねぎを食べていました。",
+      "finding": "お腹が張った13日間は、毎回その前に玉ねぎを食べていました。",
       "ai": "AI 分析",
       "rank": "主な症状",
       "all": "すべて表示",
@@ -181,10 +181,10 @@
       "range": "過去30日間に基づく",
       "potato": "じゃがいも",
       "stats": "{{total}}食 · {{safe}}回症状なし ({{percentage}}%)",
-      "summary": "膨満感があった日：5日",
-      "delta": "前の14日間より1日増加",
+      "summary": "膨満感があった日：9日",
+      "delta": "前の14日間より5日増加",
       "average": "平均強度",
-      "point": "1回 · 重度",
+      "point": "2回 · 重度",
       "before": "膨満感の前によく見られる食品",
       "frequency": "{{total}}食 · {{before}}回膨満感あり ({{percentage}}%)",
       "description": "日記にどんな傾向があるか見てみませんか？期間を選んで、記録を AI アプリに共有するか、コピーして AI チャットに貼り付けてください。",
@@ -213,7 +213,7 @@
         "燕麦片",
         "香蕉"
       ],
-      "finding": "出现腹胀的 9 天里，每天都曾在腹胀前吃过洋葱。",
+      "finding": "出现腹胀的 13 天里，每天都曾在腹胀前吃过洋葱。",
       "ai": "AI 分析",
       "rank": "主要症状",
       "all": "查看全部",
@@ -229,10 +229,10 @@
       "range": "基于过去30天数据",
       "potato": "土豆",
       "stats": "{{total}}餐 · {{safe}}次无症状（{{percentage}}%）",
-      "summary": "5 个腹胀日",
-      "delta": "比前 14 天多 1 天",
+      "summary": "9 个腹胀日",
+      "delta": "比前 14 天多 5 天",
       "average": "平均严重程度",
-      "point": "1次 · 严重",
+      "point": "2次 · 严重",
       "before": "腹胀出现前常见的食物",
       "frequency": "{{total}}餐 · {{before}}次后出现腹胀（{{percentage}}%）",
       "description": "想看看日记里有哪些规律？选择时间范围，将记录分享给 AI 应用，或复制到 AI 对话中。",
@@ -261,7 +261,7 @@
         "燕麥片",
         "香蕉"
       ],
-      "finding": "出現腹脹的 9 天裡，每天都曾在腹脹前吃過洋蔥。",
+      "finding": "出現腹脹的 13 天裡，每天都曾在腹脹前吃過洋蔥。",
       "ai": "AI 分析",
       "rank": "主要症狀",
       "all": "查看全部",
@@ -277,10 +277,10 @@
       "range": "基於過去30天數據",
       "potato": "馬鈴薯",
       "stats": "{{total}}餐 · {{safe}}次無症狀（{{percentage}}%）",
-      "summary": "5 個腹脹日",
-      "delta": "比前 14 天多 1 天",
+      "summary": "9 個腹脹日",
+      "delta": "比前 14 天多 5 天",
       "average": "平均嚴重程度",
-      "point": "1次 · 嚴重",
+      "point": "2次 · 嚴重",
       "before": "腹脹出現前常見的食物",
       "frequency": "{{total}}餐 · {{before}}次後出現腹脹（{{percentage}}%）",
       "description": "想看看日記裡有哪些規律？選擇時間範圍，將紀錄分享至 AI 應用程式，或複製並貼到 AI 對話中。",
@@ -299,13 +299,18 @@
   const date = day => new Date(2026,5,day).toLocaleDateString(locale,{month:'short',day:'numeric'});
   const decimal = number => number.toLocaleString(locale);
   const periods = [7,14,30,90];
-  // Synthetic diary ending June 16. Each bar in the ranking represents days / period.
+  // June 4–17: each array holds the severity of individual episodes that day.
+  // Height shows episode count. The ranking counts days, including four in the prior period.
+  const episodes = [[], [1,6], [3], [4], [3], [4], [7,8], [], [4], [5], [], [], [3], []];
+  const activeDays = episodes.filter(day => day.length).length;
+  const maxCount = Math.max(...episodes.map(day => day.length));
+  const selectedDay = 6;
+  const trendDate = index => date(4 + index);
   const ranking = {
-    30: [[0,9],[1,5],[2,3],[3,2],[5,2]],
-    14: [[0,5],[1,3],[2,2],[3,1],[4,1]]
+    30: [[0,activeDays + 4],[1,5],[2,3],[3,2],[5,2]],
+    14: [[0,activeDays],[1,3],[2,2],[3,1],[4,1]]
   };
   const historyScroll = 182;
-  const strength = [0,0,0,4,0,2,0,8,0,0,5,0,3,0];
 
   function filters(period) {
     return `<div class="dm-filters">${periods.map((n,i) =>
@@ -356,7 +361,7 @@
   }
 
   function detail() {
-    const stats = [[5,5],[3,3],[2,4],[4,9],[2,6],[1,4],[1,4]];
+    const stats = [[activeDays,activeDays],[3,3],[2,4],[4,9],[2,6],[1,4],[1,4]];
     return `<div class="dm-detail">
       <div class="dm-detail-nav"><span>${icon('left')}</span>${icon('help')}</div>
       ${filters(14)}
@@ -366,13 +371,17 @@
           <div><em>↘</em> ${labels.average} ${decimal(5.3)} → ${decimal(4.4)}</div>
         </div>
       </div>
-      <div class="dm-plot">${strength.map((v,i) =>
-        `<div class="dm-bar-${i}">${i === 7 ? `
+      <div class="dm-plot">${episodes.map((day,i) => {
+        const peak = Math.max(0, ...day);
+        const height = day.length ? Math.max(24, 88 * day.length / maxCount) : 3;
+        const opacity = !peak ? .12 : peak < 4 ? .75 : peak < 7 ? .9 : 1;
+        return `<div class="dm-bar-${i}">${i === selectedDay ? `
           <span class="dm-guide"></span>
-          <div class="dm-point">${labels.point}<small>${date(10)}</small></div>` : ''}
-          <i style="height:${v ? 88 : 3}px;opacity:${!v ? .12 : v < 4 ? .75 : v < 7 ? .9 : 1}"></i></div>`).join('')}
+          <div class="dm-point">${labels.point}<small>${trendDate(i)}</small></div>` : ''}
+          <i style="height:${height}px;opacity:${opacity}"></i></div>`;
+      }).join('')}
       </div>
-      <div class="dm-axis"><span>${date(3)}</span><span>${date(16)}</span></div>
+      <div class="dm-axis"><span>${trendDate(0)}</span><span>${trendDate(episodes.length - 1)}</span></div>
       <b>${labels.before}</b>
       ${stats.map(([n,total],i) =>
         `<div class="dm-food-stat"><span>${['🧅','🥪','🥚','🍞','🧃','🥣','🍌'][i]}</span>
@@ -440,8 +449,8 @@
     track('.dm-status','backgroundColor',[[0,paper],[4720,paper],[5080,white],[11900,white],[12300,paper],[duration,paper]]);
     track('.dm-detail','opacity',[[0,0],[4720,0],[5080,1],[11900,1],[12300,0],[duration,0]]);
     track('.dm-detail','transform',[[0,'translateX(28px)'],[4720,'translateX(28px)',slide],[5160,'translateX(0)'],[11900,'translateX(0)'],[12300,'translateX(28px)'],[duration,'translateX(28px)']]);
-    strength.forEach((v,i) => {
-      if (!v) return;
+    episodes.forEach((day,i) => {
+      if (!day.length) return;
       const start = 5050+i*40;
       track('.dm-bar-'+i+' i','transform',[[0,'scaleY(0)'],[start,'scaleY(0)',slide],[start+520,'scaleY(1)'],[duration,'scaleY(1)']]);
     });
@@ -492,7 +501,7 @@
   }
 
   mount('insights', insights(30)+detail(), 13000, [
-    ['.dm-rank .dm-range-14',2040], ['.dm-row-0 .dm-next span',4480], ['.dm-bar-7',8140], ['.dm-detail-nav span',11660]
+    ['.dm-rank .dm-range-14',2040], ['.dm-row-0 .dm-next span',4480], [`.dm-bar-${selectedDay}`,8140], ['.dm-detail-nav span',11660]
   ], symptomTimeline);
   mount('history', calendar(history()), 12700, [
     ['.dm-prev',1750], ['.dm-last-month [data-day="26"]',4230], ['.dm-history .dm-day span',11170,historyScroll]
