@@ -1,4 +1,4 @@
-# Darmi
+# Darmi: IBS Food Symptom Diary
 
 > Darmi is a privacy-first iOS food and symptom tracker for people living with IBS
 > (irritable bowel syndrome). It turns health records into patterns users can review
@@ -6,7 +6,7 @@
 > records are stored on the user's own device.
 
 - **Website:** https://darmi.app/
-- **Download:** https://apps.apple.com/us/app/darmi-ibs-food-symptom-tracker/id6759197247
+- **Download:** https://apps.apple.com/us/app/darmi-ibs-food-symptom-diary/id6759197247
 - **Platform:** iOS
 - **Price:** Freemium, with optional monthly, yearly or lifetime Pro.
 - **Contact:** darmi.feedback@gmail.com
@@ -19,8 +19,8 @@ Stool Scale. Darmi does not track mood.
 ## What it does
 
 - **Fast logging.** Quick Picks surface frequent foods as shortcuts. Users can add
-  new foods freely, attach locally stored meal photos, or start from a Home Screen
-  widget.
+  new foods freely, attach locally stored meal photos, or use the Home Screen
+  widget to open today’s calendar or log symptoms and bowel movements directly.
 - **Possible food associations.** Key Findings look for foods that repeatedly appear
   in the six hours before symptoms begin, then compare those records with foods on
   symptom-free days. Detail views summarize associations across the selected period;
@@ -33,18 +33,21 @@ Stool Scale. Darmi does not track mood.
   that day's records. Free includes 7 days; Pro adds 14, 30 and 90 days.
 - **Calendar view.** A month view of logged health records.
 - **AI Analysis.** In Darmi for iPhone, open Insights → AI Analysis and choose a
-  date range. Copy those diary entries to the clipboard and paste them into an AI
-  app of your choice, or share them directly. Stress entries include date, time,
-  and stress level. The AI service handles shared entries according to its
+  time range. Darmi pairs entries with a preset analysis prompt. Share directly
+  or copy both into an AI chat. Entries use relative day numbers and times
+  instead of calendar dates. Free covers the last 7 days. Pro offers 7, 14,
+  30 or 90 days. The AI service handles shared entries according to its
   privacy policy and your settings.
 - **Doctor-ready PDF.** Export recent meal, symptom, stool, and stress records to
   review with a doctor. Stress records have their own rows, with levels shown in
   the user's language. PDFs do not include photos or trend charts.
+  Free allows one export per month covering the last 2 weeks. Pro allows
+  unlimited exports covering up to 12 weeks.
 
 ## Privacy model
 
 - No account, sign-up or login.
-- Health records are stored locally on the user's device; the app works offline.
+- Health records are stored locally on the user's device; logging and diary review work offline.
 - The current released app does not send product-usage analytics events to Darmi
   or to a third-party analytics provider.
 - No advertising SDKs.
