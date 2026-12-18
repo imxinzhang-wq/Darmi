@@ -700,7 +700,9 @@
   </style>
   <noscript><style>.faq-answer { max-height: none; opacity: .75; padding-bottom: 22px; }</style></noscript>
   <link rel="stylesheet" href="/demos/meal.css" />
+  <link rel="stylesheet" href="/demos/stories.css" />
   <script defer src="/demos/meal.js"></script>
+  <script defer src="/demos/stories.js"></script>
 </head>
 <body>
 
@@ -786,9 +788,9 @@
         <div class="pillar-index">02</div>
         <div class="phone-frame">
           <div class="phone-outer">
-            <div class="phone-inner">
+            <div class="phone-inner" data-demo="insights">
               <div class="phone-pill"></div>
-              <img src="/screenshots/trigger-insights-zh-hans.webp" width="580" height="1261" loading="lazy" decoding="async" alt="显示可能食物诱因的 Darmi 洞察界面" />
+              <img data-animated-alt="切换到 14 天，查看腹胀趋势图中某一天的记录。" src="/screenshots/trigger-insights-zh-hans.webp" width="580" height="1261" loading="lazy" decoding="async" alt="显示可能食物诱因的 Darmi 洞察界面" />
             </div>
           </div>
         </div>
@@ -843,9 +845,9 @@
         </div>
         <div class="phone-frame">
           <div class="phone-outer">
-            <div class="phone-inner">
+            <div class="phone-inner" data-demo="history">
               <div class="phone-pill"></div>
-              <img src="/screenshots/gut-health-calendar-zh-hans.webp" width="580" height="1261" loading="lazy" decoding="async" alt="用颜色标记肠胃状态的 Darmi 日历界面" />
+              <img data-animated-alt="在日历选择上周三，对照午餐、腹胀和腹痛的时间。" src="/screenshots/gut-health-calendar-zh-hans.webp" width="580" height="1261" loading="lazy" decoding="async" alt="用颜色标记肠胃状态的 Darmi 日历界面" />
             </div>
           </div>
         </div>
@@ -858,9 +860,29 @@
         <div class="pillar-index">04</div>
         <div class="phone-frame">
           <div class="phone-outer">
-            <div class="phone-inner">
+            <div class="phone-inner" data-demo="share">
               <div class="phone-pill"></div>
-              <img src="/screenshots/health-data-report.webp" width="580" height="1261" loading="lazy" decoding="async" alt="Darmi 可导出的时间顺序记录" />
+              <div class="share-demo" role="img" aria-label="选择过去 7 天，复制 28 条记录和提示词。" data-animated-alt="选择过去 7 天，复制 28 条记录和提示词。">
+  <div class="app-view" aria-hidden="true">
+    <div class="di-row di-status">12:04<svg width="78" height="16" viewBox="0 0 78 16" fill="currentColor">
+        <path d="M0 14v-4h3v4zm5 0V7h3v7zm5 0V4h3v10zm5 0V1h3v13zM23 5q10-9 20 0l-2 2q-8-7-16 0zm4 4q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3z"/>
+        <rect x="49" y="2" width="25" height="12" rx="4" fill="none" stroke="currentColor" opacity=".45"/>
+        <rect x="51" y="4" width="21" height="8" rx="2"/><path d="M76 6v4q4-2 0-4"/>
+      </svg></div>
+    <div class="di-page">
+      <div class="di-row"><span class="di-heading">洞察</span><span class="di-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2zM19 2v6m-3-3h6M5 18v4m-2-2h4"/></svg>AI 分析</span></div>
+      <div class="di-row di-card"><div class="di-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0M12 9v4m0 4h.01"/></svg></div><div class="di-note">出现腹胀的 9 天里，每天都曾在腹胀前吃过洋葱。</div></div>
+      <div class="di-card"><b>主要症状</b></div>
+    </div>
+    <div class="di-shade"></div>
+    <div class="share-sheet">
+      <div class="di-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg><strong>AI 分析</strong></div>
+      <p class="di-desc">想看看日记里有哪些规律？选择时间范围，将记录分享给 AI 应用，或复制到 AI 对话中。</p>
+      <div class="di-row di-option selected"><span>过去7天</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div><div class="di-row di-option"><span>过去14天</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="di-row di-option"><span>过去30天</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="di-row di-option"><span>过去90天</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div class="di-actions"><span>分享 28 条记录</span><span>复制记录和提示词</span></div>
+    </div>
+  </div>
+</div>
             </div>
           </div>
         </div>
