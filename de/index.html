@@ -144,10 +144,11 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: #251D16; }
+    html { scroll-behavior: smooth; }
 
     :root {
-      background: var(--bg);
+      /* Match the footer during elastic scrolling. The body paints the light page. */
+      background-color: var(--fg);
       overscroll-behavior-y: none;
       --bg: #F6F2EC;
       --fg: #251D16;
@@ -160,6 +161,7 @@
     }
 
     body {
+      overscroll-behavior-y: none;
       font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--fg);
@@ -578,22 +580,33 @@
 
     .faq-item.open .faq-icon { transform: rotate(45deg); }
 
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows .24s ease, visibility 0s .24s;
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
     .faq-answer {
+      min-height: 0;
+      overflow: hidden;
       white-space: pre-line;
       font-size: 14.5px;
       line-height: 1.6;
       color: var(--fg);
-      opacity: .75;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .3s cubic-bezier(.4,0,.2,1), opacity .22s ease, padding .3s ease;
-      padding-bottom: 0;
     }
 
-    .faq-item.open .faq-answer {
-      max-height: 90em;
-      opacity: 1;
-      padding-bottom: 22px;
+    .faq-answer::after { content: ""; display: block; height: 22px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .faq-panel, .faq-icon { transition: none; }
     }
 
     /* ── CTA ── */
@@ -698,7 +711,7 @@
       .screenshots-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
-  <noscript><style>.faq-answer { max-height: none; opacity: .75; padding-bottom: 22px; }</style></noscript>
+  <noscript><style>.faq-panel { display: block; visibility: visible; }</style></noscript>
   <link rel="stylesheet" href="/demos/meal.css" />
   <link rel="stylesheet" href="/demos/stories.css" />
   <script defer src="/demos/meal.js"></script>
@@ -909,63 +922,77 @@
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-1">
             <span class="faq-q">Was ist Darmi und welche Beschwerden kann ich dokumentieren?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi ist eine Reizdarm-Tagebuch-App für iOS, entwickelt für Menschen mit Reizdarmsyndrom (IBS-C, IBS-D oder IBS-M). Du kannst Mahlzeiten, Beschwerden wie Bauchschmerzen und Blähungen, die Stuhlform nach der Bristol-Skala und Stress erfassen. Das Tagebuch eignet sich auch für allgemeine Verdauungsbeschwerden.</p>
+          <div class="faq-panel" id="answer-1">
+            <p class="faq-answer">Darmi ist eine Reizdarm-Tagebuch-App für iOS, entwickelt für Menschen mit Reizdarmsyndrom (IBS-C, IBS-D oder IBS-M). Du kannst Mahlzeiten, Beschwerden wie Bauchschmerzen und Blähungen, die Stuhlform nach der Bristol-Skala und Stress erfassen. Das Tagebuch eignet sich auch für allgemeine Verdauungsbeschwerden.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-2">
             <span class="faq-q">Wie kann ich mein Ernährungs- und Symptomtagebuch mit KI auswerten?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Öffne „Einblicke“, tippe auf „KI-Analyse“ und wähle den Zeitraum. Teile die Einträge samt Frage oder kopiere beides in deinen KI-Chat. Die KI kann nach wiederkehrenden Zusammenhängen zwischen Essen, Stuhlgang, Stress und Beschwerden suchen.
+          <div class="faq-panel" id="answer-2">
+            <p class="faq-answer">Öffne „Einblicke“, tippe auf „KI-Analyse“ und wähle den Zeitraum. Teile die Einträge samt Frage oder kopiere beides in deinen KI-Chat. Die KI kann nach wiederkehrenden Zusammenhängen zwischen Essen, Stuhlgang, Stress und Beschwerden suchen.
 
 Die Einträge enthalten die Uhrzeit und die Nummer des Tages im gewählten Zeitraum. Kalenderdaten und Fotos werden nicht mitgeschickt. Für geteilte Daten gelten die Datenschutzbestimmungen des KI-Dienstes und deine dortigen Einstellungen.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-3">
             <span class="faq-q">Wie hilft Darmi, mögliche Auslöser zu erkennen?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Unter „Wichtige Erkenntnisse“ siehst du, welche Lebensmittel du in den sechs Stunden vor einer Beschwerde wiederholt gegessen hast. Darmi vergleicht das mit Tagen, an denen du diese Beschwerde nicht eingetragen hast. Das liefert Hinweise für das Arztgespräch, beweist aber keine Ursache.</p>
+          <div class="faq-panel" id="answer-3">
+            <p class="faq-answer">Unter „Wichtige Erkenntnisse“ siehst du, welche Lebensmittel du in den sechs Stunden vor einer Beschwerde wiederholt gegessen hast. Darmi vergleicht das mit Tagen, an denen du diese Beschwerde nicht eingetragen hast. Das liefert Hinweise für das Arztgespräch, beweist aber keine Ursache.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-4">
             <span class="faq-q">Kann ich meine Daten für ein Arztgespräch exportieren?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Ja. Darmi exportiert aktuelle Einträge zu Mahlzeiten, Symptomen, Stuhlgang und Stress als PDF für das Arztgespräch. Jeder Stresseintrag hat eine eigene Zeile mit der Stressstufe in deiner Sprache. Fotos und Trenddiagramme sind im PDF nicht enthalten.</p>
+          <div class="faq-panel" id="answer-4">
+            <p class="faq-answer">Ja. Darmi exportiert aktuelle Einträge zu Mahlzeiten, Symptomen, Stuhlgang und Stress als PDF für das Arztgespräch. Jeder Stresseintrag hat eine eigene Zeile mit der Stressstufe in deiner Sprache. Fotos und Trenddiagramme sind im PDF nicht enthalten.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-5">
             <span class="faq-q">Brauche ich ein Konto und wo speichert Darmi mein Tagebuch?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Du brauchst kein Konto. Einträge kannst du auch offline hinzufügen und nachlesen. Dein Tagebuch wird auf deinem Gerät gespeichert. Du entscheidest, ob du Einträge mit anderen Apps teilst.</p>
+          <div class="faq-panel" id="answer-5">
+            <p class="faq-answer">Du brauchst kein Konto. Einträge kannst du auch offline hinzufügen und nachlesen. Dein Tagebuch wird auf deinem Gerät gespeichert. Du entscheidest, ob du Einträge mit anderen Apps teilst.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-6">
             <span class="faq-q">Ist Darmi kostenlos und was enthält die kostenlose Version?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi ist kostenlos. Du kannst unbegrenzt Einträge anlegen und pro Mahlzeit ein Foto hinzufügen. Du siehst eine Erkenntnis und zwei Lebensmittel, die du meist gut verträgst. Für die letzten 7 Tage kannst du den Verlauf der Beschwerden ansehen und Einträge mit einer KI teilen. Einmal im Monat kannst du ein PDF über die letzten 2 Wochen exportieren.
+          <div class="faq-panel" id="answer-6">
+            <p class="faq-answer">Darmi ist kostenlos. Du kannst unbegrenzt Einträge anlegen und pro Mahlzeit ein Foto hinzufügen. Du siehst eine Erkenntnis und zwei Lebensmittel, die du meist gut verträgst. Für die letzten 7 Tage kannst du den Verlauf der Beschwerden ansehen und Einträge mit einer KI teilen. Einmal im Monat kannst du ein PDF über die letzten 2 Wochen exportieren.
 
 Mit Pro stehen für den Verlauf und die KI-Analyse 7, 14, 30 oder 90 Tage zur Wahl. Du siehst alle Erkenntnisse und die vollständige Lebensmittelliste, kannst eigene Symptome anlegen und bis zu drei Fotos pro Mahlzeit hinzufügen. PDF-Exporte für die letzten 12 Wochen sind unbegrenzt möglich.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-7">
             <span class="faq-q">Welche Sprachen unterstützt Darmi?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Ja, Darmi ist auf Deutsch verfügbar. Die App unterstützt acht Sprachen: Deutsch, Englisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Japanisch, Französisch, Spanisch und Portugiesisch.</p>
+          <div class="faq-panel" id="answer-7">
+            <p class="faq-answer">Ja, Darmi ist auf Deutsch verfügbar. Die App unterstützt acht Sprachen: Deutsch, Englisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Japanisch, Französisch, Spanisch und Portugiesisch.</p>
+          </div>
         </div>
       </div>
     </section>
