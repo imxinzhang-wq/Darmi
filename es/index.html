@@ -703,7 +703,9 @@
   </style>
   <noscript><style>.faq-answer { max-height: none; opacity: .75; padding-bottom: 22px; }</style></noscript>
   <link rel="stylesheet" href="/demos/meal.css" />
+  <link rel="stylesheet" href="/demos/stories.css" />
   <script defer src="/demos/meal.js"></script>
+  <script defer src="/demos/stories.js"></script>
 </head>
 <body>
 
@@ -789,9 +791,9 @@
         <div class="pillar-index">02</div>
         <div class="phone-frame">
           <div class="phone-outer">
-            <div class="phone-inner">
+            <div class="phone-inner" data-demo="insights">
               <div class="phone-pill"></div>
-              <img src="/screenshots/trigger-insights-en.webp" width="580" height="1261" loading="lazy" decoding="async" alt="Pantalla de Darmi con alimentos que podrían estar relacionados con los síntomas" />
+              <img data-animated-alt="Consulta 14 días y selecciona un día con hinchazón en el gráfico." src="/screenshots/trigger-insights-en.webp" width="580" height="1261" loading="lazy" decoding="async" alt="Pantalla de Darmi con alimentos que podrían estar relacionados con los síntomas" />
             </div>
           </div>
         </div>
@@ -842,9 +844,9 @@
         </div>
         <div class="phone-frame">
           <div class="phone-outer">
-            <div class="phone-inner">
+            <div class="phone-inner" data-demo="history">
               <div class="phone-pill"></div>
-              <img src="/screenshots/gut-health-calendar-en.webp" width="580" height="1261" loading="lazy" decoding="async" alt="Calendario de Darmi con colores que indican cómo te sentiste cada día" />
+              <img data-animated-alt="Revisa el almuerzo y los síntomas del miércoles 26 de agosto." src="/screenshots/gut-health-calendar-en.webp" width="580" height="1261" loading="lazy" decoding="async" alt="Calendario de Darmi con colores que indican cómo te sentiste cada día" />
             </div>
           </div>
         </div>
@@ -857,9 +859,29 @@
         <div class="pillar-index">04</div>
         <div class="phone-frame">
           <div class="phone-outer">
-            <div class="phone-inner">
+            <div class="phone-inner" data-demo="share">
               <div class="phone-pill"></div>
-              <img src="/screenshots/health-data-report.webp" width="580" height="1261" loading="lazy" decoding="async" alt="Informe cronológico de Darmi que se puede exportar" />
+              <div class="share-demo" role="img" aria-label="Copia siete días de registros y la pregunta para un chat de IA." data-animated-alt="Copia siete días de registros y la pregunta para un chat de IA.">
+  <div class="app-view" aria-hidden="true">
+    <div class="di-row di-status">12:04<svg width="78" height="16" viewBox="0 0 78 16" fill="currentColor">
+        <path d="M0 14v-4h3v4zm5 0V7h3v7zm5 0V4h3v10zm5 0V1h3v13zM23 5q10-9 20 0l-2 2q-8-7-16 0zm4 4q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3z"/>
+        <rect x="49" y="2" width="25" height="12" rx="4" fill="none" stroke="currentColor" opacity=".45"/>
+        <rect x="51" y="4" width="21" height="8" rx="2"/><path d="M76 6v4q4-2 0-4"/>
+      </svg></div>
+    <div class="di-page">
+      <div class="di-row"><span class="di-heading">Análisis</span><span class="di-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2zM19 2v6m-3-3h6M5 18v4m-2-2h4"/></svg>Análisis con IA</span></div>
+      <div class="di-row di-card"><div class="di-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0M12 9v4m0 4h.01"/></svg></div><div class="di-note">Los 9 días que sentiste hinchazón habías comido cebolla antes.</div></div>
+      <div class="di-card"><b>Síntomas principales</b></div>
+    </div>
+    <div class="di-shade"></div>
+    <div class="share-sheet">
+      <div class="di-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg><strong>Análisis con IA</strong></div>
+      <p class="di-desc">¿Qué patrones hay en tu diario? Elige un período y comparte tus registros con una app de IA o cópialos y pégalos en un chat de IA.</p>
+      <div class="di-row di-option selected"><span>Últimos 7 días</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div><div class="di-row di-option"><span>Últimos 14 días</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="di-row di-option"><span>Últimos 30 días</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="di-row di-option"><span>Últimos 90 días</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div class="di-actions"><span>Compartir registros (28)</span><span>Copiar registros y pregunta</span></div>
+    </div>
+  </div>
+</div>
             </div>
           </div>
         </div>
