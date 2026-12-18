@@ -144,10 +144,11 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: #251D16; }
+    html { scroll-behavior: smooth; }
 
     :root {
-      background: var(--bg);
+      /* Match the footer during elastic scrolling. The body paints the light page. */
+      background-color: var(--fg);
       overscroll-behavior-y: none;
       --bg: #F6F2EC;
       --fg: #251D16;
@@ -160,6 +161,7 @@
     }
 
     body {
+      overscroll-behavior-y: none;
       font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--fg);
@@ -578,22 +580,33 @@
 
     .faq-item.open .faq-icon { transform: rotate(45deg); }
 
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows .24s ease, visibility 0s .24s;
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
     .faq-answer {
+      min-height: 0;
+      overflow: hidden;
       white-space: pre-line;
       font-size: 14.5px;
       line-height: 1.6;
       color: var(--fg);
-      opacity: .75;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .3s cubic-bezier(.4,0,.2,1), opacity .22s ease, padding .3s ease;
-      padding-bottom: 0;
     }
 
-    .faq-item.open .faq-answer {
-      max-height: 90em;
-      opacity: 1;
-      padding-bottom: 22px;
+    .faq-answer::after { content: ""; display: block; height: 22px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .faq-panel, .faq-icon { transition: none; }
     }
 
     /* ── CTA ── */
@@ -698,7 +711,7 @@
       .screenshots-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
-  <noscript><style>.faq-answer { max-height: none; opacity: .75; padding-bottom: 22px; }</style></noscript>
+  <noscript><style>.faq-panel { display: block; visibility: visible; }</style></noscript>
   <link rel="stylesheet" href="/demos/meal.css" />
   <script defer src="/demos/meal.js"></script>
 </head>
@@ -887,63 +900,77 @@
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-1">
             <span class="faq-q">Darmiとはどんなアプリですか？何を記録できますか？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmiは、過敏性腸症候群（IBS-C、IBS-D、IBS-Mを含む）の人向けに作られたiOSの食事・症状日記です。食事、腹痛やお腹の張りなどの症状、ブリストル便形状スケールに基づく便のタイプ、ストレスを記録できます。日常のお腹の不調の記録にも使えます。</p>
+          <div class="faq-panel" id="answer-1">
+            <p class="faq-answer">Darmiは、過敏性腸症候群（IBS-C、IBS-D、IBS-Mを含む）の人向けに作られたiOSの食事・症状日記です。食事、腹痛やお腹の張りなどの症状、ブリストル便形状スケールに基づく便のタイプ、ストレスを記録できます。日常のお腹の不調の記録にも使えます。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-2">
             <span class="faq-q">Darmiの食事・症状日記をAIで分析するには？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">「分析」で「AI 分析」を開き、期間を選びます。記録と指示文をAIアプリに共有するか、コピーしてチャットに貼り付けてください。食事や排便、ストレスとお腹の不調にどんな共通点があるかを尋ねられます。
+          <div class="faq-panel" id="answer-2">
+            <p class="faq-answer">「分析」で「AI 分析」を開き、期間を選びます。記録と指示文をAIアプリに共有するか、コピーしてチャットに貼り付けてください。食事や排便、ストレスとお腹の不調にどんな共通点があるかを尋ねられます。
 
 共有する内容には、期間の初日から数えて何日目かと時刻が含まれます。実際の年月日や写真は含まれません。共有後のデータは、利用するAIサービスのプライバシーポリシーと設定に従って扱われます。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-3">
             <span class="faq-q">食事とIBSの症状に関係があるか、どうやって調べますか？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">症状が出る前の6時間によく食べていたものを調べ、その症状の記録がない日と比べます。気になる食べ物を見つける手がかりになりますが、記録だけで原因を特定することはできません。</p>
+          <div class="faq-panel" id="answer-3">
+            <p class="faq-answer">症状が出る前の6時間によく食べていたものを調べ、その症状の記録がない日と比べます。気になる食べ物を見つける手がかりになりますが、記録だけで原因を特定することはできません。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-4">
             <span class="faq-q">記録を医師と共有できますか？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">はい。最近の食事、症状、排便、ストレスの記録を受診時に使えるPDFに書き出せます。ストレス記録は1件ずつ別の行に表示され、レベルは使用中の言語で確認できます。写真と推移グラフはPDFに含まれません。</p>
+          <div class="faq-panel" id="answer-4">
+            <p class="faq-answer">はい。最近の食事、症状、排便、ストレスの記録を受診時に使えるPDFに書き出せます。ストレス記録は1件ずつ別の行に表示され、レベルは使用中の言語で確認できます。写真と推移グラフはPDFに含まれません。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-5">
             <span class="faq-q">アカウントは必要ですか？日記はどこに保存されますか？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">アカウントは不要です。オフラインでも日記を書いたり読み返したりできます。日記は端末内に保存され、ほかのアプリに共有するかどうかは自分で決められます。</p>
+          <div class="faq-panel" id="answer-5">
+            <p class="faq-answer">アカウントは不要です。オフラインでも日記を書いたり読み返したりできます。日記は端末内に保存され、ほかのアプリに共有するかどうかは自分で決められます。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-6">
             <span class="faq-q">Darmiは無料ですか？無料版で何ができますか？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">無料版では何回でも記録でき、食事ごとに写真を1枚添えられます。「主な発見」は1件、食後に不調の記録が少ない食べ物は2種類まで表示されます。直近7日間の症状の推移を確認でき、同じ期間の記録をAIに共有できます。月に1回、直近2週間の記録をPDFに書き出せます。
+          <div class="faq-panel" id="answer-6">
+            <p class="faq-answer">無料版では何回でも記録でき、食事ごとに写真を1枚添えられます。「主な発見」は1件、食後に不調の記録が少ない食べ物は2種類まで表示されます。直近7日間の症状の推移を確認でき、同じ期間の記録をAIに共有できます。月に1回、直近2週間の記録をPDFに書き出せます。
 
 Proでは、症状の推移とAIに共有する記録の期間を7・14・30・90日から選べます。すべての分析結果を確認でき、症状の追加や食事ごとに最大3枚の写真の添付もできます。直近12週間の記録を何度でもPDFに書き出せます。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-7">
             <span class="faq-q">どの言語に対応していますか？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">English、Deutsch、简体中文、繁體中文、日本語、Français、Español、Portuguêsの8言語に対応しています。</p>
+          <div class="faq-panel" id="answer-7">
+            <p class="faq-answer">English、Deutsch、简体中文、繁體中文、日本語、Français、Español、Portuguêsの8言語に対応しています。</p>
+          </div>
         </div>
       </div>
     </section>

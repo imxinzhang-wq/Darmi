@@ -144,10 +144,11 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: #251D16; }
+    html { scroll-behavior: smooth; }
 
     :root {
-      background: var(--bg);
+      /* Match the footer during elastic scrolling. The body paints the light page. */
+      background-color: var(--fg);
       overscroll-behavior-y: none;
       --bg: #F6F2EC;
       --fg: #251D16;
@@ -160,6 +161,7 @@
     }
 
     body {
+      overscroll-behavior-y: none;
       font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--fg);
@@ -578,22 +580,33 @@
 
     .faq-item.open .faq-icon { transform: rotate(45deg); }
 
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows .24s ease, visibility 0s .24s;
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
     .faq-answer {
+      min-height: 0;
+      overflow: hidden;
       white-space: pre-line;
       font-size: 14.5px;
       line-height: 1.6;
       color: var(--fg);
-      opacity: .75;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .3s cubic-bezier(.4,0,.2,1), opacity .22s ease, padding .3s ease;
-      padding-bottom: 0;
     }
 
-    .faq-item.open .faq-answer {
-      max-height: 90em;
-      opacity: 1;
-      padding-bottom: 22px;
+    .faq-answer::after { content: ""; display: block; height: 22px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .faq-panel, .faq-icon { transition: none; }
     }
 
     /* ── CTA ── */
@@ -698,7 +711,7 @@
       .screenshots-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
-  <noscript><style>.faq-answer { max-height: none; opacity: .75; padding-bottom: 22px; }</style></noscript>
+  <noscript><style>.faq-panel { display: block; visibility: visible; }</style></noscript>
   <link rel="stylesheet" href="/demos/meal.css" />
   <script defer src="/demos/meal.js"></script>
 </head>
@@ -891,63 +904,77 @@
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-1">
             <span class="faq-q">Darmi 是什麼？可以記錄哪些腸躁症症狀？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi 是一款 iOS 飲食與症狀日記，為腸躁症（IBS，包括 IBS-C、IBS-D 和 IBS-M）使用者設計。你可以記錄飲食、腹痛和腹脹等症狀、依布里斯托糞便分類法記下排便類型，以及壓力。也可以用來記錄日常消化不適。</p>
+          <div class="faq-panel" id="answer-1">
+            <p class="faq-answer">Darmi 是一款 iOS 飲食與症狀日記，為腸躁症（IBS，包括 IBS-C、IBS-D 和 IBS-M）使用者設計。你可以記錄飲食、腹痛和腹脹等症狀、依布里斯托糞便分類法記下排便類型，以及壓力。也可以用來記錄日常消化不適。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-2">
             <span class="faq-q">如何用 AI 分析 Darmi 的飲食與症狀日記？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">在「洞察」裡點「AI 分析」，選好時間範圍，將日記和預設提示詞分享給你選的 AI，或複製後貼到對話裡。你可以請 AI 看看飲食、排便、壓力和腸胃不適之間有哪些反覆出現的關聯。
+          <div class="faq-panel" id="answer-2">
+            <p class="faq-answer">在「洞察」裡點「AI 分析」，選好時間範圍，將日記和預設提示詞分享給你選的 AI，或複製後貼到對話裡。你可以請 AI 看看飲食、排便、壓力和腸胃不適之間有哪些反覆出現的關聯。
 
 分享的紀錄會標示第幾天和當天的時間，不含實際年月日。送出後，AI 服務會依照隱私權政策和你的設定處理這些內容。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-3">
             <span class="faq-q">Darmi 如何幫助發現可能的 IBS 食物誘因？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi 的「關鍵發現」會整理症狀出現前 6 小時內吃過的食物，再和沒有記錄症狀的日子比一比。點開症狀詳情，就能看到這段期間哪些食物反覆出現在症狀發生前。這些線索可以留意，但無法單憑日記確定病因。</p>
+          <div class="faq-panel" id="answer-3">
+            <p class="faq-answer">Darmi 的「關鍵發現」會整理症狀出現前 6 小時內吃過的食物，再和沒有記錄症狀的日子比一比。點開症狀詳情，就能看到這段期間哪些食物反覆出現在症狀發生前。這些線索可以留意，但無法單憑日記確定病因。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-4">
             <span class="faq-q">可以匯出 Darmi 資料與醫師分享嗎？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">可以。Darmi 能將近期飲食、症狀、排便和壓力記錄匯出為就醫 PDF。每筆壓力記錄都單獨列出，壓力等級會以目前使用的語言顯示。PDF 不包含照片或趨勢圖。</p>
+          <div class="faq-panel" id="answer-4">
+            <p class="faq-answer">可以。Darmi 能將近期飲食、症狀、排便和壓力記錄匯出為就醫 PDF。每筆壓力記錄都單獨列出，壓力等級會以目前使用的語言顯示。PDF 不包含照片或趨勢圖。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-5">
             <span class="faq-q">Darmi 需要帳號嗎？日記儲存在哪裡？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi 不用註冊，日常記錄和查看日記都能離線使用。紀錄儲存在你的裝置上，由你決定是否分享給其他應用程式。</p>
+          <div class="faq-panel" id="answer-5">
+            <p class="faq-answer">Darmi 不用註冊，日常記錄和查看日記都能離線使用。紀錄儲存在你的裝置上，由你決定是否分享給其他應用程式。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-6">
             <span class="faq-q">Darmi 免費嗎？免費版包含什麼？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi 可免費下載。免費版不限記錄次數，每餐可加 1 張照片。你可以查看最近 7 天的症狀趨勢、預覽 1 則關鍵發現和 2 種較能耐受的食物，也能把最近 7 天的紀錄分享給 AI 分析。每月可免費匯出 1 次 PDF，包含最近 2 週的紀錄。
+          <div class="faq-panel" id="answer-6">
+            <p class="faq-answer">Darmi 可免費下載。免費版不限記錄次數，每餐可加 1 張照片。你可以查看最近 7 天的症狀趨勢、預覽 1 則關鍵發現和 2 種較能耐受的食物，也能把最近 7 天的紀錄分享給 AI 分析。每月可免費匯出 1 次 PDF，包含最近 2 週的紀錄。
 
 升級 Pro 後，查看症狀趨勢和分享紀錄給 AI 都能選擇最近 7、14、30 或 90 天。你可以查看完整的關鍵發現和食物清單、自訂症狀，每餐最多加 3 張照片。PDF 可匯出最近 12 週的紀錄，不限次數。</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-7">
             <span class="faq-q">Darmi 支援哪些語言？</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi 支援 8 種語言：English、Deutsch、簡體中文、繁體中文、日本語、Français、Español 和 Português。</p>
+          <div class="faq-panel" id="answer-7">
+            <p class="faq-answer">Darmi 支援 8 種語言：English、Deutsch、簡體中文、繁體中文、日本語、Français、Español 和 Português。</p>
+          </div>
         </div>
       </div>
     </section>

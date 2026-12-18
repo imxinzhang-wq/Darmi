@@ -124,10 +124,11 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: #251D16; }
+    html { scroll-behavior: smooth; }
 
     :root {
-      background: var(--bg);
+      /* Match the footer during elastic scrolling. The body paints the light page. */
+      background-color: var(--fg);
       overscroll-behavior-y: none;
       --bg: #F6F2EC;
       --fg: #251D16;
@@ -140,6 +141,7 @@
     }
 
     body {
+      overscroll-behavior-y: none;
       font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--fg);
@@ -558,22 +560,33 @@
 
     .faq-item.open .faq-icon { transform: rotate(45deg); }
 
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows .24s ease, visibility 0s .24s;
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
     .faq-answer {
+      min-height: 0;
+      overflow: hidden;
       white-space: pre-line;
       font-size: 14.5px;
       line-height: 1.6;
       color: var(--fg);
-      opacity: .75;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .3s cubic-bezier(.4,0,.2,1), opacity .22s ease, padding .3s ease;
-      padding-bottom: 0;
     }
 
-    .faq-item.open .faq-answer {
-      max-height: 90em;
-      opacity: 1;
-      padding-bottom: 22px;
+    .faq-answer::after { content: ""; display: block; height: 22px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .faq-panel, .faq-icon { transition: none; }
     }
 
     /* ── CTA ── */
@@ -678,7 +691,7 @@
       .screenshots-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
-  <noscript><style>.faq-answer { max-height: none; opacity: .75; padding-bottom: 22px; }</style></noscript>
+  <noscript><style>.faq-panel { display: block; visibility: visible; }</style></noscript>
   <link rel="stylesheet" href="/demos/meal.css" />
   <script defer src="/demos/meal.js"></script>
 </head>
@@ -867,63 +880,77 @@
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-1">
             <span class="faq-q">What is Darmi and what can I track?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi is an iOS food and symptom diary for people with irritable bowel syndrome (IBS), including IBS-C, IBS-D and IBS-M. Log meals, symptoms such as abdominal pain and bloating, stool type using the Bristol Stool Scale, and stress. You can also use Darmi to track general digestive discomfort.</p>
+          <div class="faq-panel" id="answer-1">
+            <p class="faq-answer">Darmi is an iOS food and symptom diary for people with irritable bowel syndrome (IBS), including IBS-C, IBS-D and IBS-M. Log meals, symptoms such as abdominal pain and bloating, stool type using the Bristol Stool Scale, and stress. You can also use Darmi to track general digestive discomfort.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-2">
             <span class="faq-q">How can I use AI to analyze my food and symptom diary?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Open Insights and tap AI analysis. Choose a time range, then share or copy your entries and the prompt. You can ask the AI to look for patterns across meals, bowel movements, stress and symptoms.
+          <div class="faq-panel" id="answer-2">
+            <p class="faq-answer">Open Insights and tap AI analysis. Choose a time range, then share or copy your entries and the prompt. You can ask the AI to look for patterns across meals, bowel movements, stress and symptoms.
 
 Each entry includes a time and a day number within that period. Calendar dates and photos are left out. Once you share, the AI service handles the data according to its privacy policy and your settings.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-3">
             <span class="faq-q">How does Darmi help identify possible IBS trigger foods?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi looks for foods you repeatedly logged in the six hours before a symptom began. Darmi also checks how often you ate those foods on days when you didn’t log that symptom. This can give you leads to discuss with your doctor, but it can’t establish a cause.</p>
+          <div class="faq-panel" id="answer-3">
+            <p class="faq-answer">Darmi looks for foods you repeatedly logged in the six hours before a symptom began. Darmi also checks how often you ate those foods on days when you didn’t log that symptom. This can give you leads to discuss with your doctor, but it can’t establish a cause.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-4">
             <span class="faq-q">Can I export my Darmi data to share with a doctor?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Yes. Darmi exports recent meal, symptom, stool, and stress records as a PDF for your doctor. Each stress record has its own row with the stress level shown in your language. The PDF does not include photos or trend charts.</p>
+          <div class="faq-panel" id="answer-4">
+            <p class="faq-answer">Yes. Darmi exports recent meal, symptom, stool, and stress records as a PDF for your doctor. Each stress record has its own row with the stress level shown in your language. The PDF does not include photos or trend charts.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-5">
             <span class="faq-q">Do I need an account, and where is my Darmi diary stored?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">No account needed. You can add and review entries offline. Your diary stays on your device, and you decide whether to share it with another app.</p>
+          <div class="faq-panel" id="answer-5">
+            <p class="faq-answer">No account needed. You can add and review entries offline. Your diary stays on your device, and you decide whether to share it with another app.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-6">
             <span class="faq-q">Is Darmi free, and what does the free version include?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi is free to download. Log as often as you like, add one photo per meal, preview one finding and two foods you tend to tolerate, and see symptom trends for the past 7 days. You can share those 7 days with AI and export one PDF per calendar month covering the past 2 weeks.
+          <div class="faq-panel" id="answer-6">
+            <p class="faq-answer">Darmi is free to download. Log as often as you like, add one photo per meal, preview one finding and two foods you tend to tolerate, and see symptom trends for the past 7 days. You can share those 7 days with AI and export one PDF per calendar month covering the past 2 weeks.
 
 With Pro, choose 7, 14, 30 or 90 days for symptom trends and AI sharing. See all findings and foods you tend to tolerate, add custom symptoms and attach up to three photos per meal. Export as many PDFs as you like, each covering the past 12 weeks.</p>
+          </div>
         </div>
 
         <div class="faq-item" role="group">
-          <button class="faq-btn" aria-expanded="false">
+          <button class="faq-btn" aria-expanded="false" aria-controls="answer-7">
             <span class="faq-q">What languages does Darmi support?</span>
             <svg class="faq-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
-          <p class="faq-answer">Darmi is available in 8 languages: English, Deutsch, 简体中文, 繁體中文, 日本語, Français, Español, and Português.</p>
+          <div class="faq-panel" id="answer-7">
+            <p class="faq-answer">Darmi is available in 8 languages: English, Deutsch, 简体中文, 繁體中文, 日本語, Français, Español, and Português.</p>
+          </div>
         </div>
       </div>
     </section>
